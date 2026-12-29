@@ -22,10 +22,27 @@ and CSS as written, with no build of its own: the app's bundler compiles it.
 A field has no component, since an `input` needs all it can take: it gets the class
 `field`, and `wide` to fill its row.
 
+## Under the pointer
+
+Whatever can be pressed darkens a little under the pointer, gives way while it is pressed,
+and springs back. The components do so by themselves. What an app draws itself gets a class,
+and no `:hover` of its own:
+
+| | |
+| --- | --- |
+| `tints` | A row, or anything flat |
+| `lifts` | Paper that leads somewhere, such as a card |
+| `pops` | Something small: a face, a dot of colour. With `tints` for a square with an icon |
+| `swells`, `turns`, `tilts` | The icon in one of those |
+
+Something in a `lifts` that is pressed on its own is marked `data-keeps-click`. Whoever
+asked for less motion gets the colours without the movement, and a finger, which does not
+hover, gets the press.
+
 ## Use it
 
 ```bash
-pnpm add github:zolynski/kit#v2.0.1
+pnpm add github:zolynski/kit#v2.1.0
 ```
 
 ```ts

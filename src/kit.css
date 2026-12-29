@@ -179,12 +179,6 @@ body {
 	font-weight: var(--weight-semi);
 }
 
-@media (hover: hover) {
-	.side-row:hover:not([aria-current], :disabled) {
-		background: color-mix(in srgb, var(--ink) 4%, transparent);
-	}
-}
-
 .eyebrow {
 	margin: 18px 0 8px 4px;
 	font-size: var(--text-desc);
@@ -385,10 +379,14 @@ kbd {
 	cursor: pointer;
 }
 
-.menu-item:hover,
-.menu-item[data-highlighted] {
-	background: var(--bg);
+.menu-item:hover {
 	color: var(--ink);
+}
+
+/* What the arrow keys have reached. */
+.menu-item[data-highlighted] {
+	--touch: color-mix(in srgb, var(--ink) 6%, transparent);
+
 	outline: none;
 }
 
@@ -453,12 +451,6 @@ kbd {
 	color: var(--card);
 }
 
-@media (hover: hover) {
-	.button:hover:not(:disabled) {
-		filter: brightness(0.96);
-	}
-}
-
 .button:disabled {
 	opacity: 0.5;
 	cursor: default;
@@ -521,16 +513,6 @@ kbd {
 	background: var(--card);
 	box-shadow: var(--shadow);
 	color: var(--ink);
-}
-
-@media (hover: hover) {
-	.icon-button:hover {
-		background: color-mix(in srgb, var(--ink) 6%, transparent);
-	}
-
-	.icon-button.raised:hover {
-		background: color-mix(in srgb, var(--ink) 4%, var(--card));
-	}
 }
 
 .round-button {
@@ -983,4 +965,150 @@ textarea.field {
 	color: inherit;
 	font-weight: var(--weight-bold);
 	text-decoration: underline;
+}
+
+/* -- Under the pointer ------------------------------------------------------ */
+
+/* Everything that can be pressed answers alike: it takes a little ink under the pointer,
+   gives way while it is pressed, and springs back. What an app draws itself gets there
+   with a class: `tints` for a row, `lifts` for paper, `pops` for something small, and
+   `swells`, `turns` or `tilts` for the icon in it.
+
+   `scale` and `rotate`, never `transform`: that one is left to whoever drags or places. */
+
+:root {
+	--spring: cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+/* Lies over whatever colour is there. Registered, so that it fades. */
+@property --touch {
+	syntax: '<color>';
+	inherits: false;
+	initial-value: transparent;
+}
+
+:is(.button, .icon-button, .round-button, .dashed, .pill, .side-row, .menu-item, .segments button, .tints, .pops, .lifts, .account, .side-tick > button) {
+	transition:
+		--touch 0.15s,
+		scale 0.3s var(--spring),
+		color 0.15s,
+		background-color 0.15s,
+		border-color 0.15s,
+		box-shadow 0.2s,
+		opacity 0.15s;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.search-field {
+	transition: background-color 0.15s;
+}
+
+:is(.swells, .turns, .tilts, .side-mark, .icon-button > svg, .wordmark-badge, .colours .swatch) {
+	transition: scale 0.3s var(--spring), rotate 0.3s var(--spring);
+}
+
+:is(.button, .icon-button, .round-button, .dashed, .pill, .side-row, .menu-item, .segments button, .tints):not(.plain, .plain-danger) {
+	background-image: linear-gradient(var(--touch), var(--touch));
+
+	@media (hover: hover) {
+		&:hover:not(:disabled, [aria-disabled='true'], [data-disabled], [aria-current], .segments [aria-pressed='true']) {
+			--touch: color-mix(in srgb, var(--ink) 6%, transparent);
+		}
+	}
+
+	&:active:not(:disabled, [aria-disabled='true'], [data-disabled], [aria-current], .segments [aria-pressed='true']) {
+		--touch: color-mix(in srgb, var(--ink) 11%, transparent);
+	}
+}
+
+@media (hover: hover) {
+	.side-tick > button:hover {
+		color: var(--ink);
+	}
+
+	.search-field:hover:not(:focus-within) {
+		background: color-mix(in srgb, var(--ink) 9%, transparent);
+	}
+
+	.field:hover:not(:disabled, :focus) {
+		border-color: color-mix(in srgb, var(--ink) 28%, var(--line));
+	}
+
+	.lifts:hover {
+		box-shadow: var(--lift);
+	}
+}
+
+/* The colours above stay for whoever asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+	/* The wider something is, the less of a change can be seen. */
+	:where(.button, .icon-button, .round-button, .dashed, .pill, .side-row, .menu-item, .segments button, .tints, .pops, .lifts, .account, .side-tick > button) {
+		--grown: 1;
+		--pressed: 0.98;
+	}
+
+	.button {
+		--grown: 1.03;
+		--pressed: 0.96;
+	}
+
+	.button:is(.plain, .plain-danger) {
+		--grown: 1;
+	}
+
+	:is(.pill, .segments button) {
+		--pressed: 0.95;
+	}
+
+	:is(.icon-button, .round-button, .account, .side-tick > button, .pops) {
+		--grown: 1.06;
+		--pressed: 0.9;
+	}
+
+	.lifts {
+		--grown: 1.012;
+		--pressed: 0.985;
+	}
+
+	:is(.button, .icon-button, .round-button, .dashed, .pill, .side-row, .menu-item, .segments button, .tints, .pops, .lifts, .account, .side-tick > button):not(:disabled, [aria-disabled='true'], [data-disabled]) {
+		@media (hover: hover) {
+			&:hover {
+				scale: var(--grown);
+			}
+		}
+
+		/* What is marked so inside it is pressed on its own. */
+		&:active:not(:has([data-keeps-click]:active)) {
+			scale: var(--pressed);
+			/* Down at once, and back with the spring. */
+			transition-duration: 0.08s;
+		}
+	}
+
+	/* What moves in it, also where the rest keeps still. */
+	:is(button, a, label):not(:disabled, [aria-disabled='true']) {
+		@media (hover: hover) {
+			&:hover :is(.swells, .side-mark, .colours .swatch),
+			&.icon-button:hover > svg {
+				scale: 1.12;
+			}
+
+			&:hover .turns {
+				rotate: 90deg;
+			}
+
+			&:hover .tilts {
+				rotate: -10deg;
+			}
+
+			&:hover .wordmark-badge {
+				scale: 1.06;
+				rotate: -6deg;
+			}
+		}
+
+		&:active :is(.swells, .wordmark-badge, .colours .swatch) {
+			scale: 0.9;
+		}
+	}
 }

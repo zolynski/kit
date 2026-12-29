@@ -68,6 +68,7 @@ export function SearchField({ value, onChange, label, placeholder, clearLabel, k
 			{value ? (
 				<button
 					type="button"
+					className="pops"
 					aria-label={clearLabel}
 					onClick={() => {
 						onChange('');
