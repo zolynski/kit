@@ -10,7 +10,8 @@ and CSS as written, with no build of its own: the app's bundler compiles it.
 | --- | --- |
 | `Side`, `SideNav` | The column, and what is in it: also in a drawer or a sheet |
 | `SideRow`, `SideTick`, `SideAdd`, `SideSection`, `SideNote` | What the column is made of |
-| `Wordmark`, `AccountMenu`, `AccountItem`, `AccountLink` | Its head |
+| `Masthead` | The bar over the page, for an app without a column. `sticky` keeps it in sight |
+| `Wordmark`, `AccountMenu`, `AccountItem`, `AccountLink` | The head of either |
 | `SearchField` | With `/` and ⌘K where it is the page's search |
 | `Button`, `ButtonLink`, `IconButton`, `RoundButton`, `AddButton` | What is pressed to do something |
 | `Pill`, `Segments`, `Colours` | What is chosen |
@@ -63,7 +64,7 @@ hover, gets the press.
 ## Use it
 
 ```bash
-pnpm add github:zolynski/kit#v2.3.0
+pnpm add github:zolynski/kit#v2.4.0
 ```
 
 ```ts

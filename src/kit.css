@@ -54,6 +54,11 @@ body {
 	letter-spacing: var(--tracking-title);
 }
 
+a.wordmark {
+	color: var(--ink);
+	text-decoration: none;
+}
+
 .wordmark-badge {
 	flex: none;
 	width: 30px;
@@ -74,6 +79,62 @@ body {
 .account {
 	flex: none;
 	border-radius: 50%;
+}
+
+/* The bar over the page, where an app has no column. Its shadow is its only edge. */
+.masthead {
+	position: relative;
+	z-index: 5;
+	background: color-mix(in srgb, var(--card) 72%, transparent);
+	backdrop-filter: blur(12px);
+	box-shadow: var(--shadow);
+
+	&.sticky {
+		position: sticky;
+		top: 0;
+	}
+}
+
+.masthead-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	box-sizing: border-box;
+	max-width: var(--masthead-width, none);
+	min-height: 56px;
+	margin: 0 auto;
+	padding: 6px var(--masthead-gutter, 20px);
+}
+
+.masthead-start,
+.masthead-end {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* A long title gives way to what stands at the end. */
+.masthead-start {
+	min-width: 0;
+
+	h1 {
+		margin: 0;
+		overflow: hidden;
+		font-size: 1.0625rem;
+		font-weight: var(--weight-black);
+		letter-spacing: var(--tracking-title);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	> :not(h1) {
+		flex: none;
+	}
+}
+
+.masthead-end {
+	flex: none;
 }
 
 .side > .search-field {

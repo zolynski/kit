@@ -1,15 +1,37 @@
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { AddButton, Button, Swatch } from './controls.tsx';
 import { More, Plus, Tick } from './icons.tsx';
 
-/** The app's mark and name. A button where it leads somewhere. */
-export function Wordmark({ name, onHome, homeLabel }: { name: string; onHome?: () => void; homeLabel?: string }) {
+interface WordmarkProps {
+	name: string;
+	/** Leads home without loading the app again. */
+	onHome?: () => void;
+	/** Where home has an address, so that it opens in a new tab too. */
+	href?: string;
+	homeLabel?: string;
+}
+
+/** The app's mark and name. A link or a button where it leads somewhere. */
+export function Wordmark({ name, onHome, href, homeLabel }: WordmarkProps) {
 	const mark = (
 		<>
 			<span className="wordmark-badge" aria-hidden="true" />
 			<span className="app-name">{name}</span>
 		</>
 	);
+	if (href) {
+		const follow = (event: MouseEvent) => {
+			// Anything but a plain click is the browser's.
+			if (!onHome || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			onHome();
+		};
+		return (
+			<a className="wordmark" href={href} aria-label={homeLabel} onClick={follow}>
+				{mark}
+			</a>
+		);
+	}
 	return onHome ? (
 		<button type="button" className="wordmark" aria-label={homeLabel} onClick={onHome}>
 			{mark}
