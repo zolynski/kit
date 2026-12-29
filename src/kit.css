@@ -670,9 +670,15 @@ kbd {
 
 /* -- Cards ---------------------------------------------------------------- */
 
+/* Paper is told from the page by its shadow. In the dark a shadow is hardly seen, and it
+   gets an edge. The app's own paper uses this too. */
+:root {
+	--border-paper: 1px solid light-dark(transparent, var(--line));
+}
+
 .card {
 	padding: 18px 22px;
-	border: var(--border-hairline);
+	border: var(--border-paper);
 	border-radius: var(--radius);
 	background: var(--card);
 	box-shadow: var(--shadow);
@@ -684,6 +690,7 @@ kbd {
 
 .card.inset {
 	padding: 14px 16px;
+	border: var(--border-hairline);
 	border-radius: var(--radius-row);
 	background: var(--bg);
 	box-shadow: none;
@@ -967,6 +974,107 @@ textarea.field {
 	text-decoration: underline;
 }
 
+/* -- Toasts --------------------------------------------------------------- */
+
+/* Under the backdrop: what a dialog asks comes first. */
+.toasts {
+	position: fixed;
+	inset: auto 0 calc(var(--toasts-up, 20px) + env(safe-area-inset-bottom, 0px));
+	z-index: 19;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 0 var(--toasts-end, 16px) 0 16px;
+	pointer-events: none;
+}
+
+/* Beside the round button, not over it. */
+@media (max-width: 45rem) {
+	:root:has(.round-button) {
+		--toasts-end: 90px;
+	}
+}
+
+.toast {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: fit-content;
+	max-width: 520px;
+	min-height: 48px;
+	margin: 0 auto;
+	padding: 7px 7px 7px 16px;
+	border-radius: var(--radius);
+	box-shadow: var(--lift);
+	font-size: 0.9375rem;
+	line-height: 1.35;
+	pointer-events: auto;
+	animation: fades-in 0.15s ease-out;
+}
+
+.toast p {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	padding: 4px 9px 4px 0;
+	overflow-wrap: anywhere;
+}
+
+.toast.status {
+	padding-left: 9px;
+	border: var(--border-paper);
+	background: var(--card);
+	color: var(--ink);
+}
+
+.toast.info {
+	background: var(--ink);
+	color: var(--card);
+}
+
+.toast-icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--maybe-soft);
+}
+
+.toast a {
+	color: inherit;
+	font-weight: var(--weight-bold);
+	text-decoration: underline;
+}
+
+.toast .tints {
+	flex: none;
+	min-height: 34px;
+	padding: 0 14px;
+	border-radius: calc(var(--radius) - 7px);
+	background-color: color-mix(in srgb, currentColor 16%, transparent);
+	color: inherit;
+	font-weight: var(--weight-bold);
+}
+
+/* What darkens it under the pointer is ink, and this lies on ink. */
+.toast.info .tints {
+	--ink: var(--card);
+}
+
+.toast.info :focus-visible {
+	outline-color: var(--card);
+}
+
+@media (pointer: coarse) {
+	.toast :is(.tints, .icon-button) {
+		min-width: 44px;
+		min-height: 44px;
+	}
+}
+
 /* -- Under the pointer ------------------------------------------------------ */
 
 /* Everything that can be pressed answers alike: it takes a little ink under the pointer,
@@ -1088,7 +1196,7 @@ textarea.field {
 		--pressed: 0.9;
 	}
 
-	.dialog {
+	:is(.dialog, .toast) {
 		animation: fades-in 0.15s ease-out, springs-up 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
 	}
 

@@ -6,4 +6,5 @@ export * from './keys.ts';
 export * from './pages.tsx';
 export * from './SearchField.tsx';
 export * from './Side.tsx';
+export * from './Toasts.tsx';
 export { Close, More, Plus, BringIn, TrashCan } from './icons.tsx';
