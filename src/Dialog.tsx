@@ -1,5 +1,5 @@
 import * as Radix from '@radix-ui/react-dialog';
-import type { CSSProperties, FormEvent, ReactNode } from 'react';
+import { type CSSProperties, type FormEvent, type ReactNode, useId, useLayoutEffect, useRef } from 'react';
 import { Button, IconButton } from './controls.tsx';
 import { Close } from './icons.tsx';
 
@@ -26,6 +26,22 @@ interface DialogProps {
 	onEscapeKeyDown?: (event: KeyboardEvent) => void;
 	className?: string;
 	style?: CSSProperties;
+}
+
+/** The dialog that closed last, and when. */
+let last = { id: '', at: -Infinity };
+
+/** Where a dialog opens as another closes, the page stays dim and does not flash. */
+function Backdrop() {
+	const id = useId();
+	const backdrop = useRef<HTMLDivElement>(null);
+	useLayoutEffect(() => {
+		if (last.id !== id && performance.now() - last.at < 100) backdrop.current!.dataset.tookOver = '';
+		return () => {
+			last = { id, at: performance.now() };
+		};
+	}, [id]);
+	return <Radix.Overlay ref={backdrop} className="backdrop" />;
 }
 
 export function Dialog({ title, closeLabel, onClose, children, blurb, large, keeps, before, head, foot, onSubmit, over, onEscapeKeyDown, className, style }: DialogProps) {
@@ -57,7 +73,7 @@ export function Dialog({ title, closeLabel, onClose, children, blurb, large, kee
 	return (
 		<Radix.Root open onOpenChange={(open) => !open && onClose()}>
 			<Radix.Portal>
-				<Radix.Overlay className="backdrop" />
+				<Backdrop />
 				<Radix.Content
 					className={['dialog', large && 'large', className].filter(Boolean).join(' ')}
 					style={style}

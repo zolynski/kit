@@ -35,14 +35,16 @@ and no `:hover` of its own:
 | `pops` | Something small: a face, a dot of colour. With `tints` for a square with an icon |
 | `swells`, `turns`, `tilts` | The icon in one of those |
 
+A dialog springs up by itself.
+
 Something in a `lifts` that is pressed on its own is marked `data-keeps-click`. Whoever
-asked for less motion gets the colours without the movement, and a finger, which does not
+asked for less motion gets the colours and the fading without the movement, and a finger, which does not
 hover, gets the press.
 
 ## Use it
 
 ```bash
-pnpm add github:zolynski/kit#v2.1.0
+pnpm add github:zolynski/kit#v2.2.0
 ```
 
 ```ts

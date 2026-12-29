@@ -1039,7 +1039,30 @@ textarea.field {
 	}
 }
 
-/* The colours above stay for whoever asked for less motion. */
+/* A dialog comes up from the page, which dims behind it. */
+:is(.backdrop, .dialog) {
+	animation: fades-in 0.15s ease-out;
+}
+
+/* One dialog took the place of another: the page is dim already. */
+.backdrop[data-took-over] {
+	animation: none;
+}
+
+@keyframes fades-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes springs-up {
+	from {
+		scale: 0.94;
+		translate: 0 12px;
+	}
+}
+
+/* The colours and the fading above stay for whoever asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
 	/* The wider something is, the less of a change can be seen. */
 	:where(.button, .icon-button, .round-button, .dashed, .pill, .side-row, .menu-item, .segments button, .tints, .pops, .lifts, .account, .side-tick > button) {
@@ -1063,6 +1086,10 @@ textarea.field {
 	:is(.icon-button, .round-button, .account, .side-tick > button, .pops) {
 		--grown: 1.06;
 		--pressed: 0.9;
+	}
+
+	.dialog {
+		animation: fades-in 0.15s ease-out, springs-up 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
 	}
 
 	.lifts {
