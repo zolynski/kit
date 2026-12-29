@@ -5,12 +5,18 @@ body {
 	--secondary: color-mix(in srgb, var(--ink) 74%, var(--card));
 }
 
+:focus-visible {
+	outline: 2px solid var(--brand);
+	outline-offset: 2px;
+}
+
 /* The apps set lines at different heights, and these are to look the same in all. */
 .side,
 .side-nav,
 .search-field,
 .menu,
 .button,
+.pill,
 .segments {
 	line-height: normal;
 }
@@ -458,6 +464,127 @@ kbd {
 	cursor: default;
 }
 
+.button.small {
+	gap: 5px;
+	min-height: 32px;
+	padding: 0 0.8rem;
+	font-size: var(--text-small);
+	font-weight: var(--weight-semi);
+}
+
+.button.big {
+	min-height: 60px;
+	padding: 0 2rem;
+	font-size: 1.1875rem;
+	box-shadow: var(--lift);
+}
+
+.button.big svg {
+	width: 22px;
+	height: 22px;
+}
+
+/* As wide as its words, so that they line up with what is above. */
+.button:is(.plain, .plain-danger) {
+	padding-inline: 0;
+	border-color: transparent;
+	background: none;
+}
+
+.button.plain-danger {
+	color: var(--danger);
+}
+
+@media (hover: hover) {
+	.button:is(.plain, .plain-danger):hover:not(:disabled) {
+		text-decoration: underline;
+	}
+}
+
+.icon-button {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	color: var(--secondary);
+}
+
+.icon-button.bad {
+	color: var(--danger);
+}
+
+.icon-button.raised {
+	border: var(--border-hairline);
+	border-radius: var(--radius-field);
+	background: var(--card);
+	box-shadow: var(--shadow);
+	color: var(--ink);
+}
+
+@media (hover: hover) {
+	.icon-button:hover {
+		background: color-mix(in srgb, var(--ink) 6%, transparent);
+	}
+
+	.icon-button.raised:hover {
+		background: color-mix(in srgb, var(--ink) 4%, var(--card));
+	}
+}
+
+.round-button {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 60px;
+	height: 60px;
+	border-radius: 50%;
+	background: var(--brand);
+	color: var(--brand-ink);
+	box-shadow: var(--lift);
+}
+
+.round-button svg {
+	width: 24px;
+	height: 24px;
+}
+
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	max-width: 100%;
+	min-height: 36px;
+	padding: 4px 14px;
+	border: var(--border-hairline);
+	border-radius: var(--radius-pill);
+	background: var(--card);
+	color: var(--ink);
+	font-size: 0.875rem;
+	font-weight: var(--weight-semi);
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
+.pill[aria-pressed='true'] {
+	border-color: var(--brand);
+	background: var(--brand-soft);
+	box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+@media (pointer: coarse) {
+	.pill,
+	.button.small {
+		min-height: 44px;
+	}
+
+	.icon-button.raised {
+		width: 44px;
+		height: 44px;
+	}
+}
+
 .segments {
 	display: flex;
 	align-self: flex-start;
@@ -557,4 +684,297 @@ kbd {
 	color: var(--avatar-ink);
 	font-size: calc(var(--size, 26px) * 0.46);
 	font-weight: var(--weight-bold);
+}
+
+/* -- Cards ---------------------------------------------------------------- */
+
+.card {
+	padding: 18px 22px;
+	border: var(--border-hairline);
+	border-radius: var(--radius);
+	background: var(--card);
+	box-shadow: var(--shadow);
+}
+
+.card.raised {
+	box-shadow: var(--lift);
+}
+
+.card.inset {
+	padding: 14px 16px;
+	border-radius: var(--radius-row);
+	background: var(--bg);
+	box-shadow: none;
+}
+
+@media (width < 560px) {
+	.card {
+		padding-inline: 16px;
+	}
+}
+
+/* -- Fields ---------------------------------------------------------------- */
+
+/* For an `input`, a `select` or a `textarea`. */
+.field {
+	min-width: 0;
+	min-height: 42px;
+	padding: 0 0.7rem;
+	border: var(--border-hairline);
+	border-radius: var(--radius-field);
+	background: var(--bg);
+	color: var(--ink);
+	font: inherit;
+	font-size: 0.9375rem;
+	font-weight: 400;
+}
+
+.field.wide {
+	width: 100%;
+}
+
+textarea.field {
+	display: block;
+	padding-block: 0.6rem;
+	line-height: 1.45;
+	resize: vertical;
+}
+
+@media (pointer: coarse) {
+	/* A smaller one makes a phone zoom in. */
+	.field {
+		min-height: 44px;
+		font-size: 1rem;
+	}
+}
+
+/* -- Dialogs --------------------------------------------------------------- */
+
+.backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	background: var(--backdrop);
+}
+
+.dialog {
+	position: fixed;
+	z-index: 21;
+	inset: 0;
+	margin: auto;
+	display: flex;
+	width: min(430px, calc(100vw - 24px));
+	height: fit-content;
+	max-height: calc(100dvh - 24px);
+	border: var(--border-hairline);
+	border-radius: var(--radius);
+	background: var(--card);
+	box-shadow: var(--lift);
+}
+
+.dialog.large {
+	width: min(640px, calc(100vw - 24px));
+}
+
+.dialog-sheet {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.dialog-head,
+.dialog-foot {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 24px;
+}
+
+.dialog-head {
+	padding: 20px 16px 10px 24px;
+}
+
+.dialog-head h2 {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+	overflow-wrap: anywhere;
+	font-size: var(--text-dialog-title);
+	font-weight: var(--weight-black);
+	letter-spacing: -0.01em;
+	line-height: 1.25;
+}
+
+.dialog-head .dialog-unseen {
+	position: absolute;
+	clip-path: inset(50%);
+}
+
+.dialog-body {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	min-height: 0;
+	/* The outlines of what has the focus are not cut off. */
+	padding: 2px 24px 12px;
+	overflow-y: auto;
+}
+
+.dialog-body > * {
+	flex: none;
+}
+
+/* Weak on purpose: a class on the paragraph says otherwise. */
+:where(.dialog-body > p) {
+	margin: 0;
+	color: var(--secondary);
+	font-size: 0.9375rem;
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+
+.dialog-foot {
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 10px 24px 22px;
+}
+
+@media (width < 560px) {
+	.dialog :is(.dialog-head, .dialog-body, .dialog-foot) {
+		padding-inline: 16px;
+	}
+}
+
+.dialog-foot .button:is(.plain, .plain-danger) {
+	margin-right: 8px;
+}
+
+.first-answer {
+	margin-left: auto;
+}
+
+.dialog.large {
+	.dialog-head {
+		min-height: 58px;
+		padding: 12px 16px 12px 24px;
+		border-bottom: var(--border-hairline);
+	}
+
+	.dialog-body {
+		padding-block: 18px;
+	}
+
+	.dialog-foot {
+		padding-block: 12px;
+		border-top: var(--border-hairline);
+	}
+}
+
+/* -- What the keyboard does ------------------------------------------------ */
+
+.key-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+	gap: 22px 32px;
+	font-size: 0.9375rem;
+}
+
+.key-list .eyebrow {
+	margin: 0 0 8px;
+}
+
+.key-list dl {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+}
+
+.key-list dl > div {
+	display: flex;
+	align-items: baseline;
+	gap: 12px;
+}
+
+.key-list dt {
+	flex: none;
+	display: flex;
+	gap: 4px;
+	width: 76px;
+}
+
+.key-list dd {
+	margin: 0;
+}
+
+.key-list kbd {
+	min-width: 1.6rem;
+	text-align: center;
+	color: var(--secondary);
+}
+
+/* -- Signing in, and what the server has to say ---------------------------- */
+
+.sign-in {
+	display: grid;
+	place-items: center;
+	min-height: 100dvh;
+	padding: 24px;
+}
+
+.sign-in .card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	width: min(var(--width-modal), 100%);
+	padding: 36px 32px;
+	text-align: center;
+}
+
+.sign-in .wordmark-badge {
+	width: 56px;
+	height: 56px;
+	border-radius: 16px;
+}
+
+.sign-in h1 {
+	margin: 0;
+	font-size: 1.625rem;
+	font-weight: var(--weight-black);
+	letter-spacing: var(--tracking-title);
+}
+
+.sign-in p,
+.sign-in small {
+	margin: 0;
+	color: var(--secondary);
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.banner {
+	flex: none;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px 10px;
+	margin: 0;
+	padding: 0.5rem var(--space-8);
+	border-bottom: var(--border-hairline);
+	background: var(--maybe-soft);
+	color: var(--ink);
+	font-size: 0.875rem;
+}
+
+.banner.bad {
+	background: var(--danger-soft);
+}
+
+.banner :is(a, button) {
+	color: inherit;
+	font-weight: var(--weight-bold);
+	text-decoration: underline;
 }

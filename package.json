@@ -1,6 +1,6 @@
 {
   "name": "@zolynski/kit",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "The React components a few small apps are built from",
   "repository": "github:zolynski/kit",
   "private": true,
@@ -20,10 +20,12 @@
     "check": "tsc --noEmit"
   },
   "peerDependencies": {
+    "@radix-ui/react-dialog": "^1.1.0",
     "@radix-ui/react-popover": "^1.1.0",
     "react": "^19.0.0"
   },
   "devDependencies": {
+    "@radix-ui/react-dialog": "^1.1.0",
     "@radix-ui/react-popover": "^1.1.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

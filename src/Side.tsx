@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { Button, Swatch } from './controls.tsx';
+import { AddButton, Button, Swatch } from './controls.tsx';
 import { More, Plus, Tick } from './icons.tsx';
 
 /** The app's mark and name. A button where it leads somewhere. */
@@ -127,15 +127,12 @@ export function SideTick({ name, paint, checked, onChange, count, warning, setti
 	);
 }
 
-/** One more of what is above it. */
-export function SideAdd({ children, onClick }: { children: ReactNode; onClick: () => void }) {
-	return (
-		<button type="button" className="dashed side-add" onClick={onClick}>
-			<Plus />
-			{children}
-		</button>
-	);
-}
+/** One more of what is above it, in the column. */
+export const SideAdd = ({ children, onClick }: { children: ReactNode; onClick: () => void }) => (
+	<AddButton className="side-add" onClick={onClick}>
+		{children}
+	</AddButton>
+);
 
 /** What a section is for, while there is nothing in it. */
 export const SideNote = ({ children }: { children: ReactNode }) => <p className="side-note">{children}</p>;

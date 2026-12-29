@@ -1,9 +1,62 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
+import { Plus } from './icons.tsx';
 
-export type ButtonKind = 'secondary' | 'primary' | 'soft' | 'danger' | 'danger-fill';
+const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
-export function Button({ kind = 'secondary', className, ...rest }: ComponentProps<'button'> & { kind?: ButtonKind }) {
-	return <button type="button" {...rest} className={['button', kind, className].filter(Boolean).join(' ')} />;
+export type ButtonKind = 'secondary' | 'primary' | 'soft' | 'danger' | 'danger-fill' | 'plain' | 'plain-danger';
+
+interface ButtonLook {
+	/** One `primary` in a place at most. `plain` is words alone, for what is seldom done. */
+	kind?: ButtonKind;
+	/** `small` beside a title or in a row, `big` for the one thing on an empty page. */
+	size?: 'small' | 'big';
+}
+
+const buttonClass = (kind: ButtonKind, size: ButtonLook['size'], className?: string) => classes('button', kind, size, className);
+
+export function Button({ kind = 'secondary', size, className, ...rest }: ComponentProps<'button'> & ButtonLook) {
+	return <button type="button" {...rest} className={buttonClass(kind, size, className)} />;
+}
+
+/** Leads to another page, and looks like a button. */
+export function ButtonLink({ kind = 'secondary', size, className, ...rest }: ComponentProps<'a'> & ButtonLook) {
+	return <a {...rest} className={buttonClass(kind, size, className)} />;
+}
+
+type IconButtonProps = Omit<ComponentProps<'button'>, 'aria-label'> & {
+	/** What it does, for whoever does not see the icon. */
+	label: string;
+	danger?: boolean;
+	/** On paper of its own: for a bar that has none. */
+	raised?: boolean;
+};
+
+export function IconButton({ label, danger, raised, className, ...rest }: IconButtonProps) {
+	return <button type="button" {...rest} aria-label={label} className={classes('icon-button', danger && 'bad', raised && 'raised', className)} />;
+}
+
+/** What is made here most often, over the page in a narrow window. */
+export function RoundButton({ label, className, children, ...rest }: Omit<ComponentProps<'button'>, 'aria-label'> & { label: string }) {
+	return (
+		<button type="button" {...rest} aria-label={label} className={classes('round-button', className)}>
+			{children ?? <Plus />}
+		</button>
+	);
+}
+
+/** One more of what is above it. */
+export function AddButton({ children, className, ...rest }: ComponentProps<'button'>) {
+	return (
+		<button type="button" {...rest} className={classes('dashed', className)}>
+			<Plus />
+			{children}
+		</button>
+	);
+}
+
+/** Something that is on or off, or leads to what it names. */
+export function Pill({ pressed, className, ...rest }: ComponentProps<'button'> & { pressed?: boolean }) {
+	return <button type="button" {...rest} aria-pressed={pressed} className={classes('pill', className)} />;
 }
 
 interface SegmentsProps<T> {

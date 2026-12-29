@@ -1,7 +1,7 @@
 # kit
 
 The React components a few small apps are built from: the side column, the account menu,
-the search field, buttons, switches, colours and faces.
+the search field, cards, dialogs, buttons, switches, colours and faces.
 
 It knows no app. Words, data and what happens next come in as props. It is TypeScript
 and CSS as written, with no build of its own: the app's bundler compiles it.
@@ -12,12 +12,20 @@ and CSS as written, with no build of its own: the app's bundler compiles it.
 | `SideRow`, `SideTick`, `SideAdd`, `SideSection`, `SideNote` | What the column is made of |
 | `Wordmark`, `AccountMenu`, `AccountItem`, `AccountLink` | Its head |
 | `SearchField` | With `/` and ⌘K where it is the page's search |
-| `Button`, `Segments`, `Swatch`, `Colours`, `Avatar` | Everywhere |
+| `Button`, `ButtonLink`, `IconButton`, `RoundButton`, `AddButton` | What is pressed to do something |
+| `Pill`, `Segments`, `Colours` | What is chosen |
+| `Card` | What things lie on: plain, `raised` over the page, or `inset` in another |
+| `Dialog`, `FormDialog` | A question, or something to fill in. `large` keeps its head and foot in sight |
+| `Swatch`, `Avatar` | A colour, a person |
+| `SignInPage`, `Banner`, `KeyList` | What every app has once |
+
+A field has no component, since an `input` needs all it can take: it gets the class
+`field`, and `wide` to fill its row.
 
 ## Use it
 
 ```bash
-pnpm add github:zolynski/kit#v1.0.0
+pnpm add github:zolynski/kit#v2.0.0
 ```
 
 ```ts
