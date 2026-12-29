@@ -871,6 +871,12 @@ textarea.field {
 		padding-block: 12px;
 		border-top: var(--border-hairline);
 	}
+
+	@media (width < 560px) {
+		.dialog-head {
+			padding-left: 16px;
+		}
+	}
 }
 
 /* -- What the keyboard does ------------------------------------------------ */

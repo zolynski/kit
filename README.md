@@ -25,7 +25,7 @@ A field has no component, since an `input` needs all it can take: it gets the cl
 ## Use it
 
 ```bash
-pnpm add github:zolynski/kit#v2.0.0
+pnpm add github:zolynski/kit#v2.0.1
 ```
 
 ```ts
