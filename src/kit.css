@@ -1,0 +1,560 @@
+/* Loaded after the app's tokens and before its own stylesheet: see README.md. */
+
+body {
+	/* `--muted` is too faint for words this small. */
+	--secondary: color-mix(in srgb, var(--ink) 74%, var(--card));
+}
+
+/* The apps set lines at different heights, and these are to look the same in all. */
+.side,
+.side-nav,
+.search-field,
+.menu,
+.button,
+.segments {
+	line-height: normal;
+}
+
+/* -- Side column --------------------------------------------------------- */
+
+/* The head, the search, the button and the foot stay put while the middle scrolls. */
+.side {
+	--side-gutter: 1.1rem;
+
+	flex: none;
+	width: 232px;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	border-right: var(--border-hairline);
+	background: color-mix(in srgb, var(--card) 50%, transparent);
+}
+
+.side-head {
+	flex: none;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.875rem var(--side-gutter) var(--space-3);
+}
+
+.wordmark {
+	display: flex;
+	align-items: center;
+	min-height: 42px;
+	gap: var(--space-5);
+	font-weight: var(--weight-black);
+	font-size: 1.0625rem;
+	letter-spacing: var(--tracking-title);
+}
+
+.wordmark-badge {
+	flex: none;
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	background: var(--brand);
+}
+
+/* A mask, so that the mark takes the badge's colour. */
+.wordmark-badge::before {
+	content: '';
+	display: block;
+	height: 100%;
+	background: var(--brand-ink);
+	mask: var(--app-mark) center / contain no-repeat;
+}
+
+.account {
+	flex: none;
+	border-radius: 50%;
+}
+
+.side > .search-field {
+	flex: none;
+	margin: 0 var(--side-gutter);
+}
+
+.side-nav {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	padding: 14px 0 0;
+}
+
+.button.side-action {
+	flex: none;
+	min-height: 42px;
+	margin: 0 var(--side-gutter, 1.1rem) 12px;
+}
+
+.side-scroll {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	/* The outlines of what has the focus are not cut off. */
+	padding: 2px var(--side-gutter, 1.1rem) 12px;
+}
+
+.side-foot {
+	flex: none;
+	padding: 8px var(--side-gutter, 1.1rem) 12px;
+	border-top: var(--border-hairline);
+}
+
+.side-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	min-width: 0;
+	min-height: 36px;
+	margin-bottom: 2px;
+	padding: 0 0.6rem;
+	border-radius: var(--radius-row);
+	font-size: 0.9375rem;
+	text-align: left;
+	cursor: pointer;
+}
+
+.side-foot .side-row:last-child {
+	margin-bottom: 0;
+}
+
+.side-row:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+/* Icon, colour or tick: the names after it line up. */
+.side-mark {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+}
+
+.side-mark > svg {
+	display: block;
+	width: 18px;
+	height: 18px;
+}
+
+.side-name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.side-count {
+	flex: none;
+	font-size: var(--text-small);
+	font-weight: 400;
+	color: var(--secondary);
+}
+
+.side-count.due {
+	min-width: 22px;
+	margin-right: -6px;
+	padding: 1px 6px;
+	border-radius: var(--radius-pill);
+	background: var(--tint-orange-bg);
+	color: var(--tint-orange-fg);
+	font-weight: var(--weight-bold);
+	text-align: center;
+}
+
+.side-row[aria-current] {
+	background: color-mix(in srgb, var(--ink) 8%, transparent);
+	font-weight: var(--weight-semi);
+}
+
+@media (hover: hover) {
+	.side-row:hover:not([aria-current], :disabled) {
+		background: color-mix(in srgb, var(--ink) 4%, transparent);
+	}
+}
+
+.eyebrow {
+	margin: 18px 0 8px 4px;
+	font-size: var(--text-desc);
+	font-weight: var(--weight-bold);
+	letter-spacing: var(--tracking-chip);
+	text-transform: uppercase;
+	color: var(--brand);
+}
+
+.side-section .eyebrow {
+	margin: 18px 0 6px 0.6rem;
+}
+
+.side-tick {
+	position: relative;
+}
+
+.side-tick input {
+	position: absolute;
+	opacity: 0;
+}
+
+.tick {
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	border: 1.5px solid;
+	border-radius: 6px;
+	color: var(--card);
+}
+
+.tick svg {
+	stroke-width: 3;
+}
+
+.side-row:has(input:focus-visible) {
+	outline: 2px solid var(--brand);
+	outline-offset: -2px;
+}
+
+.side-tick > button {
+	position: absolute;
+	inset: 0 0 2px auto;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	color: var(--secondary);
+}
+
+.side-tick.has-settings .side-row {
+	padding-right: 36px;
+}
+
+/* The dots stand where the count does, for whoever points there. */
+@media (hover: hover) {
+	.side-tick > button {
+		opacity: 0;
+	}
+
+	.side-tick.has-settings .side-row {
+		padding-right: 0.6rem;
+	}
+
+	.side-tick.has-settings:is(:hover, :has(> button:focus-visible)) {
+		> button {
+			opacity: 1;
+		}
+
+		.side-count {
+			visibility: hidden;
+		}
+
+		.side-row {
+			padding-right: 36px;
+		}
+	}
+}
+
+.dashed {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	width: 100%;
+	min-height: 44px;
+	border: 1.5px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+	border-radius: var(--radius-row);
+	color: var(--secondary);
+	font-size: 0.875rem;
+	font-weight: var(--weight-semi);
+}
+
+.dashed.side-add {
+	min-height: 36px;
+	margin-top: 6px;
+}
+
+.side-note {
+	margin: 8px 0.6rem 0;
+	color: var(--secondary);
+	font-size: var(--text-desc);
+	line-height: 1.45;
+	text-wrap: pretty;
+}
+
+/* Big enough for a thumb. */
+@media (pointer: coarse) {
+	.side-row,
+	.dashed.side-add {
+		min-height: 44px;
+	}
+}
+
+/* -- Search -------------------------------------------------------------- */
+
+.search-field {
+	flex: 0 1 322px;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	height: 42px;
+	padding: 0 13px;
+	border-radius: var(--radius-pill);
+	background: color-mix(in srgb, var(--ink) 6%, transparent);
+	color: var(--secondary);
+	font-size: 0.9375rem;
+}
+
+.search-field:focus-within {
+	box-shadow: 0 0 0 2px var(--brand);
+}
+
+.search-field > * {
+	flex: none;
+}
+
+.search-field input {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: none;
+	outline: none;
+	background: none;
+	font: inherit;
+	color: var(--ink);
+}
+
+.search-field input::placeholder {
+	color: var(--secondary);
+	opacity: 1;
+}
+
+.search-field button {
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	margin-right: -8px;
+}
+
+kbd {
+	padding: 0.15rem 0.4rem;
+	border: var(--border-hairline);
+	border-radius: 6px;
+	background: var(--card);
+	font: inherit;
+	font-size: var(--text-eyebrow);
+	font-weight: var(--weight-bold);
+}
+
+/* -- Menus --------------------------------------------------------------- */
+
+.menu {
+	min-width: 12rem;
+	max-width: 18rem;
+	padding: 6px;
+	border: var(--border-hairline);
+	border-radius: var(--radius);
+	background: var(--card);
+	box-shadow: var(--lift);
+}
+
+.menu-item {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	width: 100%;
+	min-height: 36px;
+	padding: 0.4rem 0.8rem;
+	border-radius: var(--radius-field);
+	color: var(--ink);
+	font-size: 0.9375rem;
+	font-weight: 400;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.menu-item:hover,
+.menu-item[data-highlighted] {
+	background: var(--bg);
+	color: var(--ink);
+	outline: none;
+}
+
+.menu-name {
+	margin: 0;
+	padding: 0.4rem 0.8rem;
+	font-size: 0.9375rem;
+	font-weight: var(--weight-bold);
+	overflow-wrap: anywhere;
+}
+
+.menu-problem {
+	margin: 0;
+	padding: 0.2rem 0.8rem 0.4rem;
+	color: var(--danger);
+	font-size: var(--text-small);
+}
+
+@media (pointer: coarse) {
+	.menu-item {
+		min-height: 44px;
+	}
+}
+
+/* -- Controls ------------------------------------------------------------ */
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 0.5rem 1.1rem;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-pill);
+	background: var(--card);
+	color: var(--ink);
+	font-size: 0.9375rem;
+	font-weight: var(--weight-bold);
+	text-decoration: none;
+}
+
+.button.primary {
+	border-color: var(--brand);
+	background: var(--brand);
+	color: var(--brand-ink);
+}
+
+.button.soft {
+	min-height: 44px;
+	border-color: transparent;
+	background: var(--brand-soft);
+	color: var(--brand);
+}
+
+.button.danger {
+	color: var(--danger);
+}
+
+.button.danger-fill {
+	border-color: var(--danger);
+	background: var(--danger);
+	color: var(--card);
+}
+
+@media (hover: hover) {
+	.button:hover:not(:disabled) {
+		filter: brightness(0.96);
+	}
+}
+
+.button:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+.segments {
+	display: flex;
+	align-self: flex-start;
+	gap: 3px;
+	padding: 4px;
+	border-radius: var(--radius-pill);
+	background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.segments button {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-height: 38px;
+	padding: 0 16px;
+	border-radius: var(--radius-pill);
+	color: var(--secondary);
+	font-size: 0.9375rem;
+	font-weight: var(--weight-semi);
+	white-space: nowrap;
+}
+
+.segments.small {
+	align-self: auto;
+	gap: 0;
+}
+
+.segments.small button {
+	min-height: 28px;
+	padding: 0 0.8rem;
+	font-size: 0.875rem;
+}
+
+.segments button[aria-pressed='true'] {
+	background: var(--chosen);
+	color: var(--ink);
+	box-shadow: var(--shadow);
+}
+
+.swatch {
+	flex: none;
+	width: 14px;
+	height: 14px;
+	border-radius: 5px;
+	background: var(--tint);
+}
+
+.colours {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	/* The first colour, and not the room around it, stands under what is above. */
+	margin: -4px -8px;
+}
+
+.colours label {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	cursor: pointer;
+}
+
+.colours input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.colours .swatch {
+	width: 26px;
+	height: 26px;
+	border-radius: 9px;
+}
+
+.colours :checked + .swatch {
+	box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink);
+}
+
+.colours :focus-visible + .swatch {
+	outline: 2px solid var(--brand);
+	outline-offset: 7px;
+}
+
+.avatar {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: var(--size, 26px);
+	height: var(--size, 26px);
+	border-radius: 50%;
+	color: var(--avatar-ink);
+	font-size: calc(var(--size, 26px) * 0.46);
+	font-weight: var(--weight-bold);
+}

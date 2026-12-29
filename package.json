@@ -1,0 +1,34 @@
+{
+  "name": "@zolynski/kit",
+  "version": "1.0.0",
+  "description": "The React components a few small apps are built from",
+  "repository": "github:zolynski/kit",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./kit.css": "./src/kit.css"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@radix-ui/react-popover": "^1.1.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@radix-ui/react-popover": "^1.1.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
