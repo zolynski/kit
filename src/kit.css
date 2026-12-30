@@ -738,15 +738,17 @@ kbd {
 }
 
 .card {
+	/* Around it and not a border, which would keep a picture from the card's own edge. */
+	--ring: 0 0 0 1px light-dark(transparent, var(--line));
+	border: 0;
 	padding: 18px 22px;
-	border: var(--border-paper);
 	border-radius: var(--radius);
 	background: var(--card);
-	box-shadow: var(--shadow);
+	box-shadow: var(--shadow), var(--ring);
 }
 
 .card.raised {
-	box-shadow: var(--lift);
+	box-shadow: var(--lift), var(--ring);
 }
 
 .card.inset {
@@ -1204,7 +1206,7 @@ textarea.field {
 	}
 
 	.lifts:hover {
-		box-shadow: var(--lift);
+		box-shadow: var(--lift), var(--ring, 0 0 transparent);
 	}
 }
 

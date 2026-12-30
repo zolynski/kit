@@ -15,7 +15,7 @@ and CSS as written, with no build of its own: the app's bundler compiles it.
 | `SearchField` | With `/` and ⌘K where it is the page's search |
 | `Button`, `ButtonLink`, `IconButton`, `RoundButton`, `AddButton` | What is pressed to do something |
 | `Pill`, `Segments`, `Colours` | What is chosen |
-| `Card` | What things lie on: plain, `raised` over the page, or `inset` in another. It has a shadow and no border, except in dark mode. An app's own paper gets the same with `border: var(--border-paper)` |
+| `Card` | What things lie on: plain, `raised` over the page, or `inset` in another. It has a shadow and no border, except in dark mode, and a picture in it reaches its edge. An app's own paper gets the same with `border: var(--border-paper)` |
 | `Dialog`, `FormDialog` | A question, or something to fill in. `large` keeps its head and foot in sight |
 | `Swatch`, `Avatar` | A colour, a person |
 | `Toasts`, `StatusToast`, `Toast`, `toast()` | What the page says by itself |
@@ -64,7 +64,7 @@ hover, gets the press.
 ## Use it
 
 ```bash
-pnpm add github:zolynski/kit#v2.4.0
+pnpm add github:zolynski/kit#v2.4.1
 ```
 
 ```ts
