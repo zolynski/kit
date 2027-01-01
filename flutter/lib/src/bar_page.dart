@@ -131,10 +131,8 @@ class _Room extends BoxConstraints {
 class _BarAndPage extends MultiChildLayoutDelegate {
   @override
   void performLayout(Size size) {
-    final bar = layoutChild(
-      _Part.bar,
-      BoxConstraints(minWidth: size.width, maxWidth: size.width, maxHeight: size.height),
-    );
+    // As high as it wants to be, which for a column is no more than it needs.
+    final bar = layoutChild(_Part.bar, BoxConstraints.tightFor(width: size.width));
     positionChild(_Part.bar, Offset.zero);
     layoutChild(
       _Part.page,
@@ -160,10 +158,8 @@ class _Glass extends StatelessWidget {
         duration: const Duration(milliseconds: 160),
         builder: (_, much, _) => much == 0
             ? const SizedBox.expand()
-            : DecoratedBox(
-                decoration: BoxDecoration(
-                  boxShadow: [for (final shadow in kit.shadowFloating) _faded(shadow, much)],
-                ),
+            : CustomPaint(
+                painter: _ShadowBelow(kit.shadowFloating, much),
                 child: ClipRect(
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: glassBlur * much, sigmaY: glassBlur * much),
@@ -174,11 +170,33 @@ class _Glass extends StatelessWidget {
       ),
     );
   }
+}
 
-  static BoxShadow _faded(BoxShadow shadow, double much) => BoxShadow(
-    color: shadow.color.withValues(alpha: shadow.color.a * much),
-    offset: shadow.offset,
-    blurRadius: shadow.blurRadius,
-    spreadRadius: shadow.spreadRadius,
-  );
+/// The shadow of the bar, on the page below it and not behind its glass, which
+/// over a whole width would be grey from it.
+class _ShadowBelow extends CustomPainter {
+  const _ShadowBelow(this.shadows, this.much);
+  final List<BoxShadow> shadows;
+  final double much;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas
+      ..save()
+      ..clipRect(Rect.fromLTWH(0, size.height, size.width, 100));
+    for (final shadow in shadows) {
+      // Beyond both sides, so that it does not fade towards them.
+      final bar = (Offset.zero & size).shift(shadow.offset).inflate(shadow.spreadRadius);
+      canvas.drawRect(
+        Rect.fromLTRB(-100, bar.top, size.width + 100, bar.bottom),
+        Paint()
+          ..color = shadow.color.withValues(alpha: shadow.color.a * much)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, shadow.blurSigma),
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_ShadowBelow old) => old.much != much || old.shadows != shadows;
 }
