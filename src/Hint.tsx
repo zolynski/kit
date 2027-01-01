@@ -75,6 +75,8 @@ export function Hint() {
 			press();
 		};
 		const focus = (event: FocusEvent) => {
+			// A menu focuses the row the pointer is on. That is still the pointer resting there.
+			if (!tabbed && over?.contains(event.target as Node)) return;
 			close();
 			const of = tabbed ? hintedAt(event.target) : null;
 			tabbed = false;
