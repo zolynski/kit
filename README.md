@@ -42,6 +42,22 @@ toast('Moved to the trash', { label: 'Undo', run: () => restore(id) });
 
 A `Banner` is for what must be seen and answered, such as something lost.
 
+## Hints
+
+Whatever is pressed says what it does once the pointer has rested on it for a second, or Tab
+has led to it. A finger gets none. `<Toasts>` brings them along, so there is nothing to set up.
+
+What has a `label` and no words, such as an `IconButton`, shows that. What has words takes a
+`hint`, and should have one that says more than the words do:
+
+```tsx
+<Button hint="Share it with a note in one of your columns" onClick={recommend}>Recommend</Button>
+```
+
+So do `SideRow`, `Pill`, the options of `Segments`, the `action` of a `SideNav` and the rest, and a
+`FormDialog` takes a `submitHint`. What an app draws itself gets a `data-hint`. Nothing gets a
+`title`: the browser would show its own beside this one.
+
 ## Under the pointer
 
 Whatever can be pressed darkens a little under the pointer, gives way while it is pressed,
@@ -64,7 +80,7 @@ hover, gets the press.
 ## Use it
 
 ```bash
-pnpm add github:zolynski/kit#v2.4.1
+pnpm add github:zolynski/kit#v2.5.0
 ```
 
 ```ts

@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { IconButton } from './controls.tsx';
+import { Hint } from './Hint.tsx';
 import { Close, CloudOff } from './icons.tsx';
 
 export interface ToastAction {
@@ -105,14 +106,17 @@ function Passing({ id, message, action }: Said) {
 	);
 }
 
-/** Once in every app, at the end of the page. What it is given stands above what `toast` says. */
+/** Once in every app, at the end of the page. What it is given stands above what `toast` says. Brings the `Hint` along. */
 export function Toasts({ children }: { children?: ReactNode }) {
 	const now = useSyncExternalStore(listen, () => said);
 	return (
-		<div className="toasts" role="status">
-			{children}
-			{now && <Passing key={now.id} {...now} />}
-		</div>
+		<>
+			<div className="toasts" role="status">
+				{children}
+				{now && <Passing key={now.id} {...now} />}
+			</div>
+			<Hint />
+		</>
 	);
 }
 

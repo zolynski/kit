@@ -70,6 +70,7 @@ export function SearchField({ value, onChange, label, placeholder, clearLabel, k
 					type="button"
 					className="pops"
 					aria-label={clearLabel}
+					data-hint={clearLabel}
 					onClick={() => {
 						onChange('');
 						input.current!.focus();

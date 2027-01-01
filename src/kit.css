@@ -1138,6 +1138,32 @@ textarea.field {
 	}
 }
 
+/* -- Hints ---------------------------------------------------------------- */
+
+/* What something does, once the pointer rests on it. In the top layer, so without a `z-index`. */
+.hint-box {
+	position: fixed;
+	inset: 0 auto auto 0;
+	box-sizing: border-box;
+	width: max-content;
+	max-width: min(260px, calc(100vw - 16px));
+	margin: 0;
+	padding: 6px 10px;
+	border: 0;
+	border-radius: var(--radius-field);
+	background: var(--ink);
+	color: var(--card);
+	box-shadow: var(--lift);
+	font-size: var(--text-small);
+	font-weight: var(--weight-semi);
+	line-height: 1.35;
+	text-align: left;
+	text-wrap: pretty;
+	overflow-wrap: anywhere;
+	pointer-events: none;
+	animation: fades-in 0.15s ease-out;
+}
+
 /* -- Under the pointer ------------------------------------------------------ */
 
 /* Everything that can be pressed answers alike: it takes a little ink under the pointer,

@@ -1,11 +1,12 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
+import { hinted, type Hinted } from './Hint.tsx';
 import { Plus } from './icons.tsx';
 
 const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
 export type ButtonKind = 'secondary' | 'primary' | 'soft' | 'danger' | 'danger-fill' | 'plain' | 'plain-danger';
 
-interface ButtonLook {
+interface ButtonLook extends Hinted {
 	/** One `primary` in a place at most. `plain` is words alone, for what is seldom done. */
 	kind?: ButtonKind;
 	/** `small` beside a title or in a row, `big` for the one thing on an empty page. */
@@ -14,40 +15,42 @@ interface ButtonLook {
 
 const buttonClass = (kind: ButtonKind, size: ButtonLook['size'], className?: string) => classes('button', kind, size, className);
 
-export function Button({ kind = 'secondary', size, className, ...rest }: ComponentProps<'button'> & ButtonLook) {
-	return <button type="button" {...rest} className={buttonClass(kind, size, className)} />;
+export function Button({ kind = 'secondary', size, hint, className, ...rest }: ComponentProps<'button'> & ButtonLook) {
+	return <button type="button" {...hinted(hint)} {...rest} className={buttonClass(kind, size, className)} />;
 }
 
 /** Leads to another page, and looks like a button. */
-export function ButtonLink({ kind = 'secondary', size, className, ...rest }: ComponentProps<'a'> & ButtonLook) {
-	return <a {...rest} className={buttonClass(kind, size, className)} />;
+export function ButtonLink({ kind = 'secondary', size, hint, className, ...rest }: ComponentProps<'a'> & ButtonLook) {
+	return <a {...hinted(hint)} {...rest} className={buttonClass(kind, size, className)} />;
 }
 
 type IconButtonProps = Omit<ComponentProps<'button'>, 'aria-label'> & {
-	/** What it does, for whoever does not see the icon. */
+	/** What it does, said aloud, and shown once the pointer rests on it. */
 	label: string;
+	/** To show something other than the `label`. */
+	hint?: string;
 	danger?: boolean;
 	/** On paper of its own: for a bar that has none. */
 	raised?: boolean;
 };
 
-export function IconButton({ label, danger, raised, className, ...rest }: IconButtonProps) {
-	return <button type="button" {...rest} aria-label={label} className={classes('icon-button', danger && 'bad', raised && 'raised', className)} />;
+export function IconButton({ label, hint = label, danger, raised, className, ...rest }: IconButtonProps) {
+	return <button type="button" {...hinted(hint, label)} {...rest} aria-label={label} className={classes('icon-button', danger && 'bad', raised && 'raised', className)} />;
 }
 
 /** What is made here most often, over the page in a narrow window. */
-export function RoundButton({ label, className, children, ...rest }: Omit<ComponentProps<'button'>, 'aria-label'> & { label: string }) {
+export function RoundButton({ label, hint = label, className, children, ...rest }: Omit<ComponentProps<'button'>, 'aria-label'> & Hinted & { label: string }) {
 	return (
-		<button type="button" {...rest} aria-label={label} className={classes('round-button', className)}>
+		<button type="button" {...hinted(hint, label)} {...rest} aria-label={label} className={classes('round-button', className)}>
 			{children ?? <Plus />}
 		</button>
 	);
 }
 
 /** One more of what is above it. */
-export function AddButton({ children, className, ...rest }: ComponentProps<'button'>) {
+export function AddButton({ children, hint, className, ...rest }: ComponentProps<'button'> & Hinted) {
 	return (
-		<button type="button" {...rest} className={classes('dashed', className)}>
+		<button type="button" {...hinted(hint)} {...rest} className={classes('dashed', className)}>
 			<Plus />
 			{children}
 		</button>
@@ -55,13 +58,13 @@ export function AddButton({ children, className, ...rest }: ComponentProps<'butt
 }
 
 /** Something that is on or off, or leads to what it names. */
-export function Pill({ pressed, className, ...rest }: ComponentProps<'button'> & { pressed?: boolean }) {
-	return <button type="button" {...rest} aria-pressed={pressed} className={classes('pill', className)} />;
+export function Pill({ pressed, hint, className, ...rest }: ComponentProps<'button'> & Hinted & { pressed?: boolean }) {
+	return <button type="button" {...hinted(hint)} {...rest} aria-pressed={pressed} className={classes('pill', className)} />;
 }
 
 interface SegmentsProps<T> {
 	label: string;
-	options: readonly { value: T; name: ReactNode }[];
+	options: readonly { value: T; name: ReactNode; hint?: string }[];
 	value: T;
 	onChange: (value: T) => void;
 	/** For a toolbar that is dense already. */
@@ -73,7 +76,7 @@ export function Segments<T extends string | number | boolean>({ label, options, 
 	return (
 		<div className={small ? 'segments small' : 'segments'} role="group" aria-label={label}>
 			{options.map((option) => (
-				<button key={String(option.value)} type="button" aria-pressed={option.value === value} onClick={() => onChange(option.value)}>
+				<button key={String(option.value)} type="button" {...hinted(option.hint)} aria-pressed={option.value === value} onClick={() => onChange(option.value)}>
 					{option.name}
 				</button>
 			))}
@@ -98,7 +101,7 @@ export function Colours<T extends string>({ label, options, value, onChange }: C
 	return (
 		<div className="colours" role="radiogroup" aria-label={label}>
 			{options.map((option) => (
-				<label key={option.value} title={option.name}>
+				<label key={option.value} data-hint={option.name}>
 					<input
 						type="radio"
 						name="colour"

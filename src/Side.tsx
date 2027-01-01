@@ -1,5 +1,6 @@
 import type { ComponentProps, MouseEvent, ReactNode } from 'react';
 import { AddButton, Button, Swatch } from './controls.tsx';
+import { hinted, type Hinted } from './Hint.tsx';
 import { More, Plus, Tick } from './icons.tsx';
 
 interface WordmarkProps {
@@ -27,13 +28,13 @@ export function Wordmark({ name, onHome, href, homeLabel }: WordmarkProps) {
 			onHome();
 		};
 		return (
-			<a className="wordmark" href={href} aria-label={homeLabel} onClick={follow}>
+			<a className="wordmark" href={href} aria-label={homeLabel} data-hint={homeLabel} onClick={follow}>
 				{mark}
 			</a>
 		);
 	}
 	return onHome ? (
-		<button type="button" className="wordmark" aria-label={homeLabel} onClick={onHome}>
+		<button type="button" className="wordmark" aria-label={homeLabel} data-hint={homeLabel} onClick={onHome}>
 			{mark}
 		</button>
 	) : (
@@ -58,7 +59,7 @@ export function Side({ wordmark, account, search, children }: { wordmark: ReactN
 interface NavProps {
 	label: string;
 	/** What is made here most often. */
-	action: { name: string; onClick: () => void; disabled?: boolean };
+	action: { name: string; hint?: string; onClick: () => void; disabled?: boolean };
 	/** What is put away, and what is brought in. It stays in sight while the rest scrolls. */
 	foot: ReactNode;
 	children: ReactNode;
@@ -68,7 +69,7 @@ interface NavProps {
 export function SideNav({ label, action, foot, children }: NavProps) {
 	return (
 		<nav className="side-nav" aria-label={label}>
-			<Button kind="primary" className="side-action" disabled={action.disabled} onClick={action.onClick}>
+			<Button kind="primary" className="side-action" hint={action.hint} disabled={action.disabled} onClick={action.onClick}>
 				<Plus />
 				{action.name}
 			</Button>
@@ -87,7 +88,7 @@ export function SideSection({ title, children }: { title: string; children: Reac
 	);
 }
 
-type RowProps = Omit<ComponentProps<'button'>, 'name' | 'children'> & {
+type RowProps = Omit<ComponentProps<'button'>, 'name' | 'children'> & Hinted & {
 	name: string;
 	/** Before the name: an icon, or the colour of what it leads to. */
 	icon?: ReactNode;
@@ -100,9 +101,9 @@ type RowProps = Omit<ComponentProps<'button'>, 'name' | 'children'> & {
 };
 
 /** Leads somewhere. What else a button takes, it takes too. */
-export function SideRow({ name, icon, paint, count, due, current, className, ...rest }: RowProps) {
+export function SideRow({ name, icon, paint, count, due, current, hint, className, ...rest }: RowProps) {
 	return (
-		<button type="button" {...rest} className={className ? `side-row ${className}` : 'side-row'} aria-current={current ? 'page' : undefined}>
+		<button type="button" {...hinted(hint)} {...rest} className={className ? `side-row ${className}` : 'side-row'} aria-current={current ? 'page' : undefined}>
 			<span className="side-mark">{paint ? <Swatch paint={paint} /> : icon}</span>
 			<span className="side-name">{name}</span>
 			{count ? (
@@ -141,7 +142,7 @@ export function SideTick({ name, paint, checked, onChange, count, warning, setti
 				{count ? <span className="side-count">{count}</span> : null}
 			</label>
 			{settings && (
-				<button type="button" aria-label={settings.label} onClick={settings.onClick}>
+				<button type="button" aria-label={settings.label} data-hint={settings.label} onClick={settings.onClick}>
 					<More />
 				</button>
 			)}
@@ -150,8 +151,8 @@ export function SideTick({ name, paint, checked, onChange, count, warning, setti
 }
 
 /** One more of what is above it, in the column. */
-export const SideAdd = ({ children, onClick }: { children: ReactNode; onClick: () => void }) => (
-	<AddButton className="side-add" onClick={onClick}>
+export const SideAdd = ({ children, hint, onClick }: Hinted & { children: ReactNode; onClick: () => void }) => (
+	<AddButton className="side-add" hint={hint} onClick={onClick}>
 		{children}
 	</AddButton>
 );
