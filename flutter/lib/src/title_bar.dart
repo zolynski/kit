@@ -24,7 +24,7 @@ class TitleBar extends StatelessWidget {
     bool? large,
   }) : large = large ?? leading == null;
 
-  /// At the sides. What is on the page keeps the same.
+  /// At the sides, unless the app's [KitTheme.margin] is another.
   static const margin = 18.0;
 
   final String title;
@@ -86,7 +86,7 @@ class TitleBar extends StatelessWidget {
         FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: child);
     final under = below ?? '';
     return Padding(
-      padding: const EdgeInsets.fromLTRB(margin, 10, margin, 12),
+      padding: EdgeInsets.fromLTRB(kit.margin, 10, kit.margin, 12),
       child: ConstrainedBox(
         constraints: BoxConstraints(
           minHeight: max(

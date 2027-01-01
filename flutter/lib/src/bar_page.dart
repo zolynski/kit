@@ -21,11 +21,15 @@ const glassBlur = 14.0;
 /// each page of a [PageView]. The inner glass then lies behind both bars, and the
 /// outer one is told to have no [glass].
 class BarPage extends StatefulWidget {
-  const BarPage({super.key, required this.bar, required this.child, this.glass = true});
+  const BarPage({super.key, required this.bar, required this.child, this.glass = true, this.under});
 
   final Widget bar;
   final Widget child;
   final bool glass;
+
+  /// Whether something has gone under the bar, where the app knows that better than
+  /// what scrolls on the page does, such as while one page is pulled over another.
+  final bool? under;
 
   @override
   State<BarPage> createState() => _BarPageState();
@@ -84,7 +88,7 @@ class _BarPageState extends State<BarPage> {
             id: _Part.bar,
             child: Stack(
               children: [
-                if (widget.glass) Positioned.fill(child: _Glass(on: _under)),
+                if (widget.glass) Positioned.fill(child: _Glass(on: widget.under ?? _under)),
                 // Nothing that is under the bar is to be pressed through it.
                 Listener(
                   behavior: HitTestBehavior.opaque,

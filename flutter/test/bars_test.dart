@@ -185,4 +185,18 @@ void main() {
     final pill = tester.getRect(_glass);
     expect((pill.left, pill.height, pill.bottom), (14, FloatingBar.height, 600 - 10));
   });
+
+  testWidgets('an app that knows better says what is under the bar', (tester) async {
+    await tester.pumpWidget(
+      _app(
+        const BarPage(
+          under: true,
+          bar: TitleBar(title: 'Notes'),
+          child: SizedBox.expand(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(_glass, findsOneWidget);
+  });
 }

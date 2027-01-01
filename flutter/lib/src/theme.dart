@@ -17,6 +17,7 @@ class KitTheme extends ThemeExtension<KitTheme> {
     required this.shadowFloating,
     this.ring,
     this.fontFamily,
+    this.margin = 18,
   });
 
   final Color ink;
@@ -39,6 +40,9 @@ class KitTheme extends ThemeExtension<KitTheme> {
 
   /// For an app whose text is otherwise set in another one.
   final String? fontFamily;
+
+  /// At the sides of the top bar, the same as what is on the page keeps.
+  final double margin;
 
   static KitTheme of(BuildContext context) => Theme.of(context).extension<KitTheme>()!;
 
