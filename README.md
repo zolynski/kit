@@ -80,7 +80,7 @@ hover, gets the press.
 ## Use it
 
 ```bash
-pnpm add github:zolynski/kit#v2.5.0
+pnpm add github:zolynski/kit#v2.5.1
 ```
 
 ```ts
