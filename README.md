@@ -77,6 +77,30 @@ Something in a `lifts` that is pressed on its own is marked `data-keeps-click`. 
 asked for less motion gets the colours and the fading without the movement, and a finger, which does not
 hover, gets the press.
 
+## On the phone
+
+`flutter/` is a Dart package with the bars that the phone apps have in common. It gets
+the same version as the rest.
+
+| | |
+| --- | --- |
+| `BarPage` | A page with a bar at the top. The bar turns to glass once something scrolls under it |
+| `TitleBar` | What goes in it: a title, a way back, and `Plate`s on the right |
+| `Plate`, `PlateLeading` | A button in a bar, and Flutter's `BackButton` or `CloseButton` looking like one |
+| `FloatingBar` | The pill with the places of the app, and the + beside it |
+| `KitTheme` | The app's colours, among the `extensions` of its `ThemeData` |
+
+```yaml
+zolynski_kit:
+  git:
+    url: https://github.com/zolynski/kit.git
+    path: flutter
+    ref: v2.6.0
+```
+
+What scrolls in a `BarPage` leaves room for the bar by itself, in a context below it:
+`padding: const EdgeInsets.fromLTRB(18, 0, 18, 24).underBar(context)`.
+
 ## Use it
 
 ```bash

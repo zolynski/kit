@@ -21,10 +21,26 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
 
+  flutter:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flutter
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.8' # the same as in the apps
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output none --set-exit-if-changed .
+      - run: flutter analyze
+      - run: flutter test
+
   # A new `version` in package.json that reaches main is a release. A tag that exists
   # is never moved: the apps rely on it.
   release:
-    needs: check
+    needs: [check, flutter]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
