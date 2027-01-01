@@ -97,6 +97,8 @@ export function Dialog({ title, closeLabel, onClose, children, blurb, large, kee
 
 type FormDialogProps = Omit<DialogProps, 'foot' | 'onSubmit'> & {
 	submit: string;
+	/** What `submit` does, once the pointer rests on it. */
+	submitHint?: string;
 	cancel: string;
 	onSubmit: () => void;
 	disabled?: boolean;
@@ -107,7 +109,7 @@ type FormDialogProps = Omit<DialogProps, 'foot' | 'onSubmit'> & {
 };
 
 /** Is filled in, or only read, and then sent off or left. */
-export function FormDialog({ submit, cancel, onSubmit, disabled = false, danger, aside, ...rest }: FormDialogProps) {
+export function FormDialog({ submit, submitHint, cancel, onSubmit, disabled = false, danger, aside, ...rest }: FormDialogProps) {
 	return (
 		<Dialog
 			{...rest}
@@ -118,7 +120,7 @@ export function FormDialog({ submit, cancel, onSubmit, disabled = false, danger,
 					<Button className="first-answer" onClick={rest.onClose}>
 						{cancel}
 					</Button>
-					<Button type="submit" kind={danger ? 'danger-fill' : 'primary'} disabled={disabled}>
+					<Button type="submit" hint={submitHint} kind={danger ? 'danger-fill' : 'primary'} disabled={disabled}>
 						{submit}
 					</Button>
 				</>
